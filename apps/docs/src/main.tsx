@@ -4,8 +4,10 @@ import { BrowserRouter } from "react-router-dom";
 import { SiteRoutes } from "./SiteApp";
 import "./styles.css";
 import { canHydratePrerenderedRoute } from "./hydration";
+import { initAnalytics } from "./lib/analytics";
 
 const root = document.getElementById("root")!;
+initAnalytics();
 const app = (
   <StrictMode>
     <BrowserRouter>
