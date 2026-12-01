@@ -17,6 +17,8 @@ describe("Pixellove specimens", () => {
 
   it("resolves a slug and falls back to the first specimen", () => {
     expect(specimenBySlug("des-wand-2").originalName).toBe("Des Wand 2");
+    expect(specimenBySlug("des-wand-2").label).toBe("Wand 2");
+    expect(specimenBySlug("db-copy").label).toBe("Copy");
     expect(specimenBySlug("missing")).toBe(specimens[0]);
   });
 });
