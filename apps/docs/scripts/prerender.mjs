@@ -14,6 +14,18 @@ function escapeAttribute(value) {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
 }
 
+// Prettier wraps long <meta> tags over several lines, so match any whitespace between the attributes,
+// and fail the build when a tag is missing instead of shipping the homepage text on every page.
+function replaceMeta(html, key, value, route) {
+  const tag = new RegExp(`(<meta\\s+${key}\\s+content=")[^"]*("\\s*\\/>)`);
+  if (!tag.test(html))
+    throw new Error(`Route ${route}: <meta ${key}> not found in index.html.`);
+  return html.replace(
+    tag,
+    (_, open, close) => open + escapeAttribute(value) + close,
+  );
+}
+
 for (const route of server.knownRoutes) {
   const meta = server.routeMeta(route);
   const canonical = `${origin}${meta.canonicalPath}`;
@@ -27,27 +39,20 @@ for (const route of server.knownRoutes) {
       /<title>.*?<\/title>/,
       `<title>${escapeAttribute(meta.title)} · SVG Motion</title>`,
     )
-    .replace(
-      /(<meta name="description" content=")[^"]*(" \/>)/,
-      `$1${escapeAttribute(meta.description)}$2`,
-    )
     .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${canonical}$2`)
-    .replace(
-      /(<meta property="og:title" content=")[^"]*(" \/>)/,
-      `$1${escapeAttribute(meta.title)}$2`,
-    )
-    .replace(
-      /(<meta property="og:description" content=")[^"]*(" \/>)/,
-      `$1${escapeAttribute(meta.description)}$2`,
-    )
-    .replace(
-      /(<meta property="og:url" content=")[^"]*(" \/>)/,
-      `$1${canonical}$2`,
-    )
     .replace(
       "<!--head-tags-->",
       `<meta name="generator" content="SVG Motion static renderer" />`,
     );
+  html = replaceMeta(html, 'name="description"', meta.description, route);
+  html = replaceMeta(html, 'property="og:title"', meta.title, route);
+  html = replaceMeta(
+    html,
+    'property="og:description"',
+    meta.description,
+    route,
+  );
+  html = replaceMeta(html, 'property="og:url"', canonical, route);
   const output =
     route === "/"
       ? resolve(distRoot, "index.html")
