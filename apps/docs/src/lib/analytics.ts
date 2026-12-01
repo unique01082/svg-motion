@@ -114,6 +114,9 @@ export function initAnalytics() {
     // eslint-disable-next-line prefer-rest-params
     window.dataLayer?.push(arguments);
   };
+  // Must precede "js": the Google tag self-configures on "js" and sends its own page_view from the raw
+  // URL (query included) and document.title, ignoring send_page_view on "config"; this set suppresses it.
+  window.gtag("set", { send_page_view: false });
   window.gtag("js", new Date());
   window.gtag("config", measurementId, { send_page_view: false });
   const s = document.createElement("script");
