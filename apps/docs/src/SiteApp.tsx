@@ -10,13 +10,21 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { RouteErrorBoundary } from "./components/SiteErrorBoundary";
 import { trackPageview } from "./lib/analytics";
 
-const routePatterns = ["/", "/docs/:version/:slug", "/playground", "/changelog"];
+const routePatterns = [
+  "/",
+  "/docs/:version/:slug",
+  "/playground",
+  "/changelog",
+];
 
 function RouteAnalytics() {
   const { pathname } = useLocation();
   useEffect(() => {
     // Send the route pattern, never the real path (no slugs/IDs in GA4).
-    trackPageview(routePatterns.find((p) => matchPath({ path: p, end: true }, pathname)) ?? "*");
+    trackPageview(
+      routePatterns.find((p) => matchPath({ path: p, end: true }, pathname)) ??
+        "*",
+    );
   }, [pathname]);
   return null;
 }

@@ -5,7 +5,8 @@ declare global {
   }
 }
 
-const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+const measurementId = import.meta.env.VITE_GA_MEASUREMENT_ID as
+  string | undefined;
 const GITHUB_URL = "https://github.com/unique01082/svg-motion";
 const presets = ["draw", "fade", "scale", "stagger", "pulse"];
 const easings = [
@@ -34,11 +35,14 @@ const oneOf = (list: readonly string[], value: string | undefined) =>
 
 export function trackPageview(routePattern: string) {
   if (!on()) return;
-  window.gtag?.("event", "page_view", {
+  const page = {
     page_location: `${window.location.origin}${routePattern}`,
     page_path: routePattern,
     page_title: routePattern,
-  });
+  };
+  // Later events (playground_*, outbound clicks) inherit this instead of the real URL and query.
+  window.gtag?.("set", page);
+  window.gtag?.("event", "page_view", page);
 }
 
 export function trackEvent(name: string, params: Record<string, string> = {}) {
@@ -51,7 +55,12 @@ function attach() {
     "click",
     (e) => {
       if (!(e.target instanceof Element)) return;
-      if (e.target.closest("a[href]")?.getAttribute("href")?.startsWith(GITHUB_URL)) {
+      if (
+        e.target
+          .closest("a[href]")
+          ?.getAttribute("href")
+          ?.startsWith(GITHUB_URL)
+      ) {
         trackEvent("docs_outbound_github_click");
         return;
       }
@@ -71,11 +80,21 @@ function attach() {
       if (t instanceof HTMLSelectElement) {
         const label = t.getAttribute("aria-label");
         if (label === "Preset") {
-          trackEvent("playground_preset_apply", { control: "preset", value: oneOf(presets, t.value) });
+          trackEvent("playground_preset_apply", {
+            control: "preset",
+            value: oneOf(presets, t.value),
+          });
         } else if (label === "Easing") {
-          trackEvent("playground_preset_apply", { control: "easing", value: oneOf(easings, t.value) });
+          trackEvent("playground_preset_apply", {
+            control: "easing",
+            value: oneOf(easings, t.value),
+          });
         }
-      } else if (t instanceof HTMLInputElement && t.type === "radio" && t.name === "source-mode") {
+      } else if (
+        t instanceof HTMLInputElement &&
+        t.type === "radio" &&
+        t.name === "source-mode"
+      ) {
         const mode = t.closest("label")?.textContent?.trim();
         if (mode !== undefined && sourceModes.includes(mode)) {
           trackEvent("playground_source_change", { source_type: mode });

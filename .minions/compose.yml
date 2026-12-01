@@ -8,6 +8,8 @@ services:
     build:
       context: ..
       dockerfile: Dockerfile
+      args:
+        VITE_GA_MEASUREMENT_ID: ""
     # Test env is served over plain http: drop upgrade-insecure-requests so CSS/JS load.
     entrypoint:
       - /bin/sh
