@@ -701,6 +701,13 @@ th {
   min-width: 0;
   grid-template-rows: auto auto 1fr;
 }
+.playground-stage > header > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  min-width: 0;
+}
 .playground-stage > header strong {
   color: var(--text);
 }
