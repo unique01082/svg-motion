@@ -5,6 +5,10 @@ WORKDIR /repo
 COPY apps/docs/package.json apps/docs/pnpm-lock.yaml ./apps/docs/
 RUN pnpm --dir apps/docs install --frozen-lockfile
 COPY apps/docs ./apps/docs
+# GA4 is public and only for the production image; test envs (.minions) pass an empty value.
+# Local and CI builds outside Docker have no ID, so e2e runs never reach the GA property.
+ARG VITE_GA_MEASUREMENT_ID=G-M9HXC6R1P8
+ENV VITE_GA_MEASUREMENT_ID=$VITE_GA_MEASUREMENT_ID
 RUN pnpm --dir apps/docs build
 
 FROM nginx:1.30.7-alpine AS runtime
