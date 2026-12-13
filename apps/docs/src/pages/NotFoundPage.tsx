@@ -1,6 +1,18 @@
 import { Link, useLocation } from "react-router-dom";
 import { usePageMeta } from "../hooks/usePageMeta";
 
+function EmptyArt({ name }: { readonly name: string }) {
+  return (
+    <img
+      className="empty-page__art"
+      src={`${import.meta.env.BASE_URL}brand/${name}.webp`}
+      width={480}
+      height={480}
+      alt=""
+    />
+  );
+}
+
 export function VersionNotFoundPage({ version }: { readonly version: string }) {
   usePageMeta({
     title: `Version ${version} unavailable`,
@@ -9,6 +21,7 @@ export function VersionNotFoundPage({ version }: { readonly version: string }) {
   });
   return (
     <main className="empty-page">
+      <EmptyArt name="empty-state" />
       <p className="eyebrow">VERSION BOUNDARY</p>
       <h1>Version {version} is not available</h1>
       <p>Published documentation currently follows the immutable 0.1 line.</p>
@@ -28,6 +41,7 @@ export function NotFoundPage() {
   });
   return (
     <main className="empty-page">
+      <EmptyArt name="error-404" />
       <p className="eyebrow">404 / OUT OF BOUNDS</p>
       <h1>Page not found</h1>
       <p>The requested route is outside the current documentation manifest.</p>
