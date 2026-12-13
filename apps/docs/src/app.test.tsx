@@ -96,7 +96,7 @@ describe("documentation application", () => {
     expect(document.querySelectorAll("[data-motion-preview]")).toHaveLength(4);
     expect(
       screen
-        .getByRole("link", { name: "Visit baole.space" })
+        .getByRole("link", { name: /a part of baole\.space/i })
         .getAttribute("href"),
     ).toBe("https://baole.space");
   });
