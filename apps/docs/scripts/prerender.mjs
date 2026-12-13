@@ -14,6 +14,12 @@ function escapeAttribute(value) {
   return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
 }
 
+// Keep in sync with withSiteName() in src/hooks/usePageMeta.ts: the site name
+// is appended once, and never to titles that already start with it.
+function withSiteName(title) {
+  return title.startsWith("SVG Motion") ? title : `${title} · SVG Motion`;
+}
+
 // Prettier wraps long <meta> tags over several lines, so match any whitespace between the attributes,
 // and fail the build when a tag is missing instead of shipping the homepage text on every page.
 function replaceMeta(html, key, value, route) {
@@ -37,7 +43,7 @@ for (const route of server.knownRoutes) {
     )
     .replace(
       /<title>.*?<\/title>/,
-      `<title>${escapeAttribute(meta.title)} · SVG Motion</title>`,
+      `<title>${escapeAttribute(withSiteName(meta.title))}</title>`,
     )
     .replace(/(<link rel="canonical" href=")[^"]*(" \/>)/, `$1${canonical}$2`)
     .replace(
@@ -53,6 +59,13 @@ for (const route of server.knownRoutes) {
     route,
   );
   html = replaceMeta(html, 'property="og:url"', canonical, route);
+  html = replaceMeta(html, 'name="twitter:title"', meta.title, route);
+  html = replaceMeta(
+    html,
+    'name="twitter:description"',
+    meta.description,
+    route,
+  );
   const output =
     route === "/"
       ? resolve(distRoot, "index.html")
@@ -65,7 +78,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://w
 writeFileSync(resolve(distRoot, "sitemap.xml"), sitemap);
 writeFileSync(
   resolve(distRoot, "robots.txt"),
-  `User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,
+  `User-Agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`,
 );
 
 for (const route of server.knownRoutes) {
