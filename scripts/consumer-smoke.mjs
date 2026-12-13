@@ -72,6 +72,10 @@ async function installConsumer(name, tarball, { nodeRuntime = true } = {}) {
   const packageJson = JSON.parse(await readFile(packagePath, "utf8"));
   packageJson.dependencies["@baolq/svg-motion"] = `file:${tarball}`;
   await writeFile(packagePath, `${JSON.stringify(packageJson, null, 2)}\n`);
+  // Seed resolution with the repository lockfile so transitive dependencies
+  // reuse the versions the root install already put in the store; otherwise
+  // newer registry releases (e.g. postcss) break the offline install below.
+  await cp(join(root, "pnpm-lock.yaml"), join(target, "pnpm-lock.yaml"));
 
   run(
     "pnpm",
