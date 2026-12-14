@@ -192,18 +192,18 @@ export function HomePage() {
           SVG Motion treats every source as untrusted. It first prepares the
           markup: the source is validated, sanitized and namespaced so ids and
           references from one file never collide with another. It then animates
-          the prepared geometry through the browser's native Web Animations
-          API, using one of five presets — draw, fade, scale, stagger and
-          pulse. Finally a typed controller lets you seek, reverse, finish and
-          restore the animation, so the page always returns to a known state.
-          There is no runtime eval and no framework requirement.
+          the prepared geometry through the browser's native Web Animations API,
+          using one of five presets — draw, fade, scale, stagger and pulse.
+          Finally a typed controller lets you seek, reverse, finish and restore
+          the animation, so the page always returns to a known state. There is
+          no runtime eval and no framework requirement.
         </p>
       </section>
       <section style={SECTION_STYLE} aria-labelledby="start">
         <h2 id="start">Quick start</h2>
         <p>
-          Install the package, then mount any SVG string, URL, file or node
-          into a container element and pick a preset.
+          Install the package, then mount any SVG string, URL, file or node into
+          a container element and pick a preset.
         </p>
         <pre>
           <code>{`pnpm add @baolq/svg-motion
@@ -219,10 +219,10 @@ const instance = await mountSvgMotion(
 instance.controller.restart();`}</code>
         </pre>
         <p>
-          Read <Link to="/docs/0.1/getting-started">Getting started</Link>,
-          the <Link to="/docs/0.1/core">Core API</Link> or the{" "}
-          <Link to="/docs/0.1/react">React adapter</Link>. Source code lives
-          on <a href="https://github.com/unique01082/svg-motion">GitHub</a>;
+          Read <Link to="/docs/0.1/getting-started">Getting started</Link>, the{" "}
+          <Link to="/docs/0.1/core">Core API</Link> or the{" "}
+          <Link to="/docs/0.1/react">React adapter</Link>. Source code lives on{" "}
+          <a href="https://github.com/unique01082/svg-motion">GitHub</a>;
           releases are listed in the <Link to="/changelog">changelog</Link>.
         </p>
       </section>
@@ -232,23 +232,23 @@ instance.controller.restart();`}</code>
           <summary>Does it need eval or a build plugin?</summary>
           <p>
             No. SVG Motion runs without eval, inline scripts or build-time
-            plugins; animation is delegated to the Web Animations API built
-            into the browser.
+            plugins; animation is delegated to the Web Animations API built into
+            the browser.
           </p>
         </details>
         <details>
           <summary>Can I use it with React?</summary>
           <p>
-            Yes. The optional React entry works with React 18 or newer; the
-            core package has no framework dependency and React is only an
-            optional peer dependency.
+            Yes. The optional React entry works with React 18 or newer; the core
+            package has no framework dependency and React is only an optional
+            peer dependency.
           </p>
         </details>
         <details>
           <summary>Is untrusted SVG safe to animate?</summary>
           <p>
-            Sources are validated and sanitized before they reach the page,
-            and internal references are namespaced. See the{" "}
+            Sources are validated and sanitized before they reach the page, and
+            internal references are namespaced. See the{" "}
             <Link to="/docs/0.1/guides">security and deployment guides</Link>{" "}
             for the exact guarantees.
           </p>
@@ -257,8 +257,8 @@ instance.controller.restart();`}</code>
           <summary>Which browsers are supported?</summary>
           <p>
             Any current browser that implements the Web Animations API. Check
-            the <Link to="/docs/0.1/reference">reference</Link> for details
-            and limits.
+            the <Link to="/docs/0.1/reference">reference</Link> for details and
+            limits.
           </p>
         </details>
       </section>
