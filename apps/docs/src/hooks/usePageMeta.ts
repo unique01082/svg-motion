@@ -6,29 +6,23 @@ export interface PageMeta {
   readonly canonicalPath: string;
 }
 
+/** Append the site name unless the title already starts with it. */
+export function withSiteName(title: string): string {
+  return title.startsWith("SVG Motion") ? title : `${title} · SVG Motion`;
+}
+
 export function usePageMeta(meta: PageMeta) {
   useEffect(() => {
-    document.title = `${meta.title} · SVG Motion`;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", meta.description);
-    document
-      .querySelector('link[rel="canonical"]')
-      ?.setAttribute(
-        "href",
-        `https://svg-motion.baole.space${meta.canonicalPath}`,
-      );
-    document
-      .querySelector('meta[property="og:title"]')
-      ?.setAttribute("content", meta.title);
-    document
-      .querySelector('meta[property="og:description"]')
-      ?.setAttribute("content", meta.description);
-    document
-      .querySelector('meta[property="og:url"]')
-      ?.setAttribute(
-        "content",
-        `https://svg-motion.baole.space${meta.canonicalPath}`,
-      );
+    const url = `https://svg-motion.baole.space${meta.canonicalPath}`;
+    const set = (selector: string, attribute: string, value: string) =>
+      document.querySelector(selector)?.setAttribute(attribute, value);
+    document.title = withSiteName(meta.title);
+    set('meta[name="description"]', "content", meta.description);
+    set('link[rel="canonical"]', "href", url);
+    set('meta[property="og:title"]', "content", meta.title);
+    set('meta[property="og:description"]', "content", meta.description);
+    set('meta[property="og:url"]', "content", url);
+    set('meta[name="twitter:title"]', "content", meta.title);
+    set('meta[name="twitter:description"]', "content", meta.description);
   }, [meta.canonicalPath, meta.description, meta.title]);
 }

@@ -37,7 +37,7 @@ export function routeMeta(url: string) {
       canonicalPath: url,
     };
   return {
-    title: "SVG Motion",
+    title: "SVG Motion — Animate any SVG with a safe TypeScript library",
     description:
       "Animate any SVG with a safe, framework-agnostic TypeScript library.",
     canonicalPath: "/",
