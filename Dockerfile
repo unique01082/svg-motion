@@ -11,14 +11,29 @@ ARG VITE_GA_MEASUREMENT_ID=G-M9HXC6R1P8
 ENV VITE_GA_MEASUREMENT_ID=$VITE_GA_MEASUREMENT_ID
 RUN pnpm --dir apps/docs build
 
+# #2508: derive the commit sha from the checkout so /release.json needs no hand-set build arg.
+# .dockerignore lets only .git/HEAD, packed-refs and refs through. "Dockerfile" in the COPY
+# keeps the step valid when there is no .git at all (sha then stays "unknown").
+FROM alpine:3.21 AS gitsha
+COPY Dockerfile .gi[t] /g/
+RUN cd /g && h=$(cat HEAD 2>/dev/null || true); \
+    case "$h" in \
+      "ref: "*) r=${h#ref: }; s=$(cat "$r" 2>/dev/null || grep -F " $r" packed-refs 2>/dev/null | cut -d' ' -f1);; \
+      *) s=$h;; \
+    esac; \
+    echo "${s:-unknown}" | cut -c1-7 > /sha
+
 FROM nginx:1.30.7-alpine AS runtime
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/apps/docs/dist /usr/share/nginx/html
-# /release.json (#1981): which commit is running. Declared late so a new GIT_SHA only
-# rebuilds this layer, not the pnpm build. Set GIT_SHA as a build arg in Dokploy.
+COPY --from=gitsha /sha /tmp/sha
+# /release.json (#1981, #2508): which commit is running. A GIT_SHA build arg, if set in
+# Dokploy, wins; otherwise the sha read from .git above is used.
 ARG GIT_SHA=unknown
 ARG BUILT_AT=
-RUN BT="${BUILT_AT:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}" \
- && printf '{"app":"svg-motion","sha":"%s","built_at":"%s"}\n' "$GIT_SHA" "$BT" > /usr/share/nginx/html/release.json
+RUN BT="${BUILT_AT:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"; SHA="$GIT_SHA"; \
+    if [ -z "$SHA" ] || [ "$SHA" = unknown ]; then SHA=$(cat /tmp/sha); fi; \
+    printf '{"app":"svg-motion","sha":"%s","built_at":"%s"}\n' "$SHA" "$BT" > /usr/share/nginx/html/release.json \
+ && rm /tmp/sha
 EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 CMD wget -qO- http://127.0.0.1/healthz || exit 1
