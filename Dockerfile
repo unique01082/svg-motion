@@ -27,12 +27,13 @@ FROM nginx:1.30.7-alpine AS runtime
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/apps/docs/dist /usr/share/nginx/html
 COPY --from=gitsha /sha /tmp/sha
-# /release.json (#1981, #2508): which commit is running. A GIT_SHA build arg, if set in
-# Dokploy, wins; otherwise the sha read from .git above is used.
+# /release.json (#1981, #2508): which commit is running, read from the checkout above.
+# GIT_SHA (Dokploy build arg) is only a fallback when no .git reached the build; a stale
+# hand-set value must not override the real commit. built_at is always the build time.
 ARG GIT_SHA=unknown
-ARG BUILT_AT=
-RUN BT="${BUILT_AT:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"; SHA="$GIT_SHA"; \
-    if [ -z "$SHA" ] || [ "$SHA" = unknown ]; then SHA=$(cat /tmp/sha); fi; \
+RUN SHA=$(cat /tmp/sha); \
+    if [ "$SHA" = unknown ] && [ -n "$GIT_SHA" ]; then SHA=$(echo "$GIT_SHA" | cut -c1-7); fi; \
+    BT=$(date -u +%Y-%m-%dT%H:%M:%SZ); \
     printf '{"app":"svg-motion","sha":"%s","built_at":"%s"}\n' "$SHA" "$BT" > /usr/share/nginx/html/release.json \
  && rm /tmp/sha
 EXPOSE 80
