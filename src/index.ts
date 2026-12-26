@@ -827,7 +827,9 @@ function sanitizeSvg(source: SVGSVGElement): {
       SAFE_FOR_XML: true,
       USE_PROFILES: { svg: true, svgFilters: true },
     });
-    const root = [...fragment.childNodes].find(isSvgElement);
+    const root = fragment
+      ? [...fragment.childNodes].find(isSvgElement)
+      : undefined;
 
     if (!root) throw preparationError("SANITIZATION_FAILED");
 

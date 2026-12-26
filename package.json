@@ -62,7 +62,7 @@
     "verify": "pnpm format && pnpm lint && pnpm typecheck && pnpm test && pnpm test:browser && pnpm build && pnpm verify:package && pnpm test:consumer"
   },
   "dependencies": {
-    "dompurify": "^3.4.13"
+    "dompurify": "^3.5.2"
   },
   "peerDependencies": {
     "react": ">=18"
