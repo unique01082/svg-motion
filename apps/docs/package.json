@@ -35,12 +35,21 @@
     "@types/react": "^18.3.31",
     "@types/react-dom": "^18.3.7",
     "@vitejs/plugin-react": "latest",
-    "jsdom": "^29.0.0",
+    "jsdom": "^29.1.1",
     "rehype-highlight": "^7.0.2",
     "rehype-slug": "^6.0.0",
-    "typedoc": "^0.28.12",
+    "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
-    "vite": "^8.2.1",
+    "vite": "^8.4.6",
     "vitest": "^4.1.10"
+  },
+  "pnpm": {
+    "overrides": {
+      "undici": "^7.30.1",
+      "parse5": ">=8.1.1",
+      "source-map-js": ">=1.2.2",
+      "markdown-it": ">=14.3.3",
+      "brace-expansion": ">=5.0.11"
+    }
   }
 }
