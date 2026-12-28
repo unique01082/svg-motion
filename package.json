@@ -59,7 +59,7 @@
     "demo": "pnpm docs:dev",
     "demo:build": "pnpm docs:build",
     "demo:test": "pnpm docs:test",
-    "verify": "pnpm format && pnpm lint && pnpm typecheck && pnpm test && pnpm test:browser && pnpm build && pnpm verify:package && pnpm test:consumer",
+    "verify": "pnpm format && pnpm lint && pnpm typecheck && pnpm test && pnpm test:browser && pnpm build && pnpm verify:package && pnpm test:consumer && pnpm size",
     "size": "size-limit"
   },
   "dependencies": {
