@@ -185,7 +185,7 @@ test("loads CORS-enabled URLs and types denied or aborted fetches", async ({
   }
 });
 
-test("leaves reduced-motion policy to the consumer", async ({ page }) => {
+test("applies reduced-motion policy by default (respect)", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 
   const result = await page.evaluate(async () => {
@@ -202,7 +202,7 @@ test("leaves reduced-motion policy to the consumer", async ({ page }) => {
 
   expect(result).toEqual({
     animationCount: 7,
-    animationDurations: Array.from({ length: 7 }, () => 1000),
+    animationDurations: Array.from({ length: 7 }, () => 0),
     mediaMatches: true,
     state: "idle",
   });
@@ -813,4 +813,32 @@ test("native finish is visually identical to the unanimated artwork", async ({
     animations: "allow",
     caret: "hide",
   });
+});
+
+test("reducedMotion: respects prefers-reduced-motion by default and can be ignored", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const respected = await page.evaluate(async () => {
+    await window.svgMotionHarness.mount("primitives", { duration: 800 });
+    return window.svgMotionHarness.nativeAnimations().map((a) => a.duration);
+  });
+  expect(respected).toHaveLength(7);
+  expect(respected.every((duration) => duration === 0)).toBe(true);
+
+  const ignored = await page.evaluate(async () => {
+    await window.svgMotionHarness.mount("primitives", {
+      duration: 800,
+      reducedMotion: "ignore",
+    });
+    return window.svgMotionHarness.nativeAnimations().map((a) => a.duration);
+  });
+  expect(ignored.every((duration) => duration === 800)).toBe(true);
+
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const normal = await page.evaluate(async () => {
+    await window.svgMotionHarness.mount("primitives", { duration: 800 });
+    return window.svgMotionHarness.nativeAnimations().map((a) => a.duration);
+  });
+  expect(normal.every((duration) => duration === 800)).toBe(true);
 });

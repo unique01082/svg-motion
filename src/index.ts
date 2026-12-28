@@ -1426,6 +1426,12 @@ export interface SvgMotionOptions {
   selector?: string;
   order?: SvgMotionOrder;
   stagger?: "auto" | number;
+  /**
+   * How to treat the user's `prefers-reduced-motion: reduce` setting.
+   * `"respect"` (default) skips the motion: animations jump straight to their
+   * end state (zero duration/delay, one iteration). `"ignore"` always plays.
+   */
+  reducedMotion?: "respect" | "ignore";
 }
 
 export type SvgMotionControllerState =
@@ -1472,6 +1478,7 @@ interface ResolvedMotionOptions {
   selector?: string;
   order: SvgMotionOrder;
   stagger: "auto" | number;
+  reducedMotion: "respect" | "ignore";
 }
 
 interface AttributeSnapshot {
@@ -1554,18 +1561,36 @@ function resolveMotionOptions(
     requireFiniteNonNegative(stagger, "stagger");
   }
 
+  const reducedMotion = options.reducedMotion ?? "respect";
+  if (reducedMotion !== "respect" && reducedMotion !== "ignore") {
+    throw new RangeError('reducedMotion must be "respect" or "ignore".');
+  }
+  const reduce = reducedMotion === "respect" && prefersReducedMotion();
+
   return {
     preset: options.preset ?? "draw",
     autoplay: options.autoplay ?? true,
-    duration,
-    delay,
+    duration: reduce ? 0 : duration,
+    delay: reduce ? 0 : delay,
     easing: options.easing ?? "ease-in-out",
-    iterations,
+    iterations: reduce ? 1 : iterations,
     direction: options.direction ?? "normal",
     ...(options.selector === undefined ? {} : { selector: options.selector }),
     order: options.order ?? "document",
-    stagger,
+    stagger: reduce ? 0 : stagger,
+    reducedMotion,
   };
+}
+
+function prefersReducedMotion(): boolean {
+  try {
+    return (
+      typeof globalThis.matchMedia === "function" &&
+      globalThis.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  } catch {
+    return false;
+  }
 }
 
 function assertAnimationEnvironment(svg: SVGSVGElement): void {
