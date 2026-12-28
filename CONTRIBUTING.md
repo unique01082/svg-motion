@@ -72,3 +72,11 @@ package allowlist.
 4. Open a Pull request describing the user-visible outcome, security implications, and verification evidence.
 
 By contributing, you agree that your work is licensed under the repository's [MIT License](./LICENSE).
+
+## Releasing the npm package
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` under a new `## [x.y.z] - YYYY-MM-DD` heading and update the compare links at the bottom.
+2. Set `version` in `package.json` to `x.y.z` (SemVer: breaking → major, or minor while `0.x`; feature → minor; fix → patch).
+3. Run `pnpm verify`, then `npm pack --dry-run` and check the size (0.1.x baseline: 72.7 kB packed, 9 files).
+4. Merge to the default branch, then push the tag `vx.y.z`. The `Publish` workflow runs `scripts/assert-release-tag.mjs` (tag must equal `v<package.json version>`), `pnpm verify`, refuses to overwrite an existing version, then `npm publish --provenance`.
+5. After the registry shows the version, bump `apps/docs` to it and redeploy.
