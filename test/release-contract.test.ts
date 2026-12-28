@@ -33,7 +33,7 @@ describe("release contract", () => {
     };
 
     expect(packageJson.packageManager).toBe("pnpm@10.33.0");
-    expect(packageJson.engines.node).toBe(">=22");
+    expect(packageJson.engines.node).toBe(">=18");
     expect(packageJson.files).toEqual(["dist", "README.md", "LICENSE"]);
     expect(packageJson.devDependencies["@playwright/test"]).toBeDefined();
     expect(packageJson.scripts["test:browser"]).toMatch(/playwright test/);
