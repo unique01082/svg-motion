@@ -33,7 +33,7 @@ it("publishes ESM-only core and optional external React entries", async () => {
   expect(packageJson.version).toBe("0.1.0");
   expect(packageJson.type).toBe("module");
   expect(packageJson.license).toBe("MIT");
-  expect(packageJson.engines.node).toBe(">=22");
+  expect(packageJson.engines.node).toBe(">=18");
   expect(packageJson.packageManager).toBe("pnpm@10.33.0");
   expect(packageJson.sideEffects).toBe(false);
   expect(packageJson.files).toEqual(["dist", "README.md", "LICENSE"]);
