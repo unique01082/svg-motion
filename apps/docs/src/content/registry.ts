@@ -4,6 +4,7 @@ import Motion from "../../content/0.1/motion.mdx";
 import ReactGuide from "../../content/0.1/react.mdx";
 import Guides from "../../content/0.1/guides.mdx";
 import Reference from "../../content/0.1/reference.mdx";
+import Compare from "../../content/0.1/so-sanh.mdx";
 
 export const contentRegistry = {
   "0.1": {
@@ -13,5 +14,6 @@ export const contentRegistry = {
     react: ReactGuide,
     guides: Guides,
     reference: Reference,
+    "so-sanh": Compare,
   },
 } as const;

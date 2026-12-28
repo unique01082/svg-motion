@@ -15,6 +15,7 @@ export const docsVersions: readonly DocsVersionMeta[] = [
       "react",
       "guides",
       "reference",
+      "so-sanh",
     ],
   },
 ] as const;
