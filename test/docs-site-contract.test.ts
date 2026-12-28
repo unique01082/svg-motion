@@ -57,6 +57,7 @@ describe("documentation site delivery contract", () => {
       "react.mdx",
       "guides.mdx",
       "reference.mdx",
+      "so-sanh.mdx",
     ];
     expect(
       readdirSync(contentRoot)
