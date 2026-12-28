@@ -139,16 +139,13 @@ Remote SVG fetches follow browser CORS rules. Configure `connect-src` for SVG or
 
 The React adapter preserves source `<title>` and valid semantic roles. Supplying `aria-label` or `aria-labelledby` makes the SVG an image. An SVG without an accessible name is marked `aria-hidden="true"`. The component creates no replay button, click behavior, or tab stop.
 
-Reduced-motion policy belongs to the consumer in v0.1.0:
+Since 0.2.0 the library honors `prefers-reduced-motion: reduce` by default (`reducedMotion: "respect"`): duration, delay, and stagger become 0 and iterations become 1, so artwork jumps straight to its final state. The preference is read when the animation is created. Pass `reducedMotion: "ignore"` to always animate (for example when the motion is the product, such as an editor preview):
 
 ```ts
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-await mountSvgMotion(
-  node,
-  source,
-  reduce ? { preset: "fade", duration: 0 } : {},
-);
+await mountSvgMotion(node, source, { reducedMotion: "ignore" });
 ```
+
+This is a behavior change from 0.1.0, where reduced-motion policy was left to the consumer.
 
 ## Runtime support
 

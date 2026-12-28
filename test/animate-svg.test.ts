@@ -1459,3 +1459,47 @@ describe("SvgMotionController", () => {
     expect(allAnimations(root)).toEqual([animation]);
   });
 });
+
+describe("animateSvg reducedMotion", () => {
+  const stubReduce = (matches: boolean) =>
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((query: string) => ({
+        matches: matches && query.includes("prefers-reduced-motion: reduce"),
+      })),
+    );
+  const timingOf = (root: SVGSVGElement) =>
+    animationsFor(root.querySelector("path")!)[0]!.timing;
+
+  it("respects prefers-reduced-motion by default: zero duration/delay, one iteration", () => {
+    stubReduce(true);
+    const root = geometry();
+    animateSvg(root, { duration: 900, delay: 200, iterations: Infinity });
+    expect(timingOf(root)).toMatchObject({
+      duration: 0,
+      delay: 0,
+      iterations: 1,
+    });
+  });
+
+  it("plays normally with reducedMotion: ignore", () => {
+    stubReduce(true);
+    const root = geometry();
+    animateSvg(root, { duration: 900, delay: 200, reducedMotion: "ignore" });
+    expect(timingOf(root)).toMatchObject({ duration: 900, delay: 200 });
+  });
+
+  it("plays normally when the user has no reduced-motion preference", () => {
+    stubReduce(false);
+    const root = geometry();
+    animateSvg(root, { duration: 900 });
+    expect(timingOf(root)).toMatchObject({ duration: 900 });
+  });
+
+  it("rejects an invalid reducedMotion value", () => {
+    const root = geometry();
+    expect(() => animateSvg(root, { reducedMotion: "nope" as never })).toThrow(
+      RangeError,
+    );
+  });
+});
