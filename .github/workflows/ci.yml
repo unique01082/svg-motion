@@ -22,6 +22,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm verify
+      - run: pnpm size
 
   docs:
     runs-on: ubuntu-latest
