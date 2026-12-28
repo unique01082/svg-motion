@@ -10,6 +10,7 @@ const docsRoutes = [
   "/docs/0.1/react",
   "/docs/0.1/guides",
   "/docs/0.1/reference",
+  "/docs/0.1/so-sanh",
   "/playground",
   "/changelog",
 ];

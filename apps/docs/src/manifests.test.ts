@@ -23,6 +23,7 @@ describe("versioned documentation manifests", () => {
           "react",
           "guides",
           "reference",
+          "so-sanh",
         ],
       },
     ]);
@@ -46,6 +47,7 @@ describe("versioned documentation manifests", () => {
       "react",
       "guides",
       "reference",
+      "so-sanh",
     ]);
     expect(new Set(docPages.map(({ slug }) => slug)).size).toBe(
       docPages.length,

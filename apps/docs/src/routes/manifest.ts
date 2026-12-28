@@ -68,6 +68,17 @@ const pageDefinitions = [
       { id: "browser-support", label: "Browser support" },
     ],
   },
+  {
+    slug: "so-sanh",
+    section: "Reference",
+    title: "So sánh thư viện",
+    description:
+      "Dung lượng, giấy phép và độ mới so với GSAP, anime.js, Motion, Vivus, lottie-web.",
+    headings: [
+      { id: "bang-so-do", label: "Bảng số đo" },
+      { id: "luu-y-khi-doc", label: "Lưu ý khi đọc" },
+    ],
+  },
 ] as const;
 
 export const docPages: readonly DocPageMeta[] = pageDefinitions.map((page) => ({
