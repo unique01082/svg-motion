@@ -4,6 +4,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-30
+
 ### Added
 
 - `reducedMotion: "respect" | "ignore"` option for `animateSvg`, `mountSvgMotion`, and the React hook/component.
@@ -36,5 +38,6 @@ All notable changes to this project are documented in this file. The format is b
 - Strict TypeScript declarations and ESM packaging for Node.js 22 and evergreen browsers.
 - Unit, security, package, and native integration coverage across Chromium, Firefox, and WebKit, plus packed Vanilla and React consumer tests.
 
-[Unreleased]: https://github.com/unique01082/svg-motion/compare/npm-baolq-v0.1.0...HEAD
+[Unreleased]: https://github.com/unique01082/svg-motion/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/unique01082/svg-motion/compare/npm-baolq-v0.1.0...v0.2.0
 [0.1.0]: https://github.com/unique01082/svg-motion/releases/tag/npm-baolq-v0.1.0
