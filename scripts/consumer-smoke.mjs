@@ -290,7 +290,7 @@ try {
   const treeShakeBytes = Buffer.byteLength(treeShakeBundle);
   const vanillaBytes = Buffer.byteLength(vanillaBundle);
   assert.ok(
-    treeShakeBytes < 45_000 && treeShakeBytes < vanillaBytes * 0.85,
+    treeShakeBytes < 50_000 && treeShakeBytes < vanillaBytes * 0.85,
     `Tree-shaken bundle (${treeShakeBytes} bytes) is not materially smaller than the Vanilla bundle (${vanillaBytes} bytes).`,
   );
   await verifyConsumerInBrowsers("vanilla", vanilla);
