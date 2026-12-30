@@ -205,7 +205,7 @@ export function HomePage() {
           Install the package, then mount any SVG string, URL, file or node into
           a container element and pick a preset.
         </p>
-        <pre>
+        <pre style={{ maxWidth: "100%", overflowX: "auto" }}>
           <code>{`pnpm add @baolq/svg-motion
 
 import { mountSvgMotion } from "@baolq/svg-motion";
