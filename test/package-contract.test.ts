@@ -30,7 +30,7 @@ it("publishes ESM-only core and optional external React entries", async () => {
   ]);
 
   expect(packageJson.name).toBe("@baolq/svg-motion");
-  expect(packageJson.version).toBe("0.1.0");
+  expect(packageJson.version).toBe("0.2.0");
   expect(packageJson.type).toBe("module");
   expect(packageJson.license).toBe("MIT");
   expect(packageJson.engines.node).toBe(">=18");

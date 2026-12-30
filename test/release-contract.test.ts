@@ -140,10 +140,10 @@ describe("release contract", () => {
         stdio: "pipe",
       });
 
-    expect(() => run("v0.1.0")).not.toThrow();
-    expect(() => run("npm-baolq-v0.1.0")).not.toThrow();
-    expect(() => run("npm-baolq-v0.1.1")).toThrow();
-    expect(() => run("v0.1.1")).toThrow();
+    expect(() => run("v0.2.0")).not.toThrow();
+    expect(() => run("v0.1.0")).toThrow();
+    expect(() => run("npm-baolq-v0.1.0")).toThrow();
+    expect(() => run("v0.2.1")).toThrow();
     expect(() => run(undefined)).toThrow();
   });
 
