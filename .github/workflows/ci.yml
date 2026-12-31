@@ -20,6 +20,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm audit --prod
       - run: pnpm exec playwright install --with-deps chromium firefox webkit
       - run: pnpm verify
 
@@ -40,6 +41,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pnpm --dir apps/docs install --frozen-lockfile
+      - run: pnpm --dir apps/docs audit --prod
       - run: pnpm docs:api:check
       - run: pnpm --dir apps/docs exec playwright install --with-deps chromium firefox webkit
       - run: pnpm docs:test
