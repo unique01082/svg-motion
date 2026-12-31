@@ -13,11 +13,11 @@ describe("0.1 documentation content", () => {
     const titles = contentFiles.map((file) => {
       const source = readFileSync(resolve(contentRoot, file), "utf8");
       expect(source).toMatch(
-        /export const meta = \{[\s\S]*?title: "[^"]+"[\s\S]*?description: "[^"]+"[\s\S]*?\};/,
+        /export const meta = \{[\s\S]*?title:\s*"[^"]+"[\s\S]*?description:\s*"[^"]+"[\s\S]*?\};/,
       );
       expect(source).toMatch(/^# [^#]/m);
       expect(source).toContain("## Related");
-      return source.match(/title: "([^"]+)"/)?.[1];
+      return source.match(/title:\s*"([^"]+)"/)?.[1];
     });
     expect(new Set(titles).size).toBe(titles.length);
   });
